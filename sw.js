@@ -1,5 +1,5 @@
 // Offline support. Only handles same-origin GET requests; never touches anything else.
-const CACHE = "fit-a769019435d6";
+const CACHE = "fit-0b0b7365f908";
 const ASSETS = [
   "./",
   "./apple-touch-icon.png",
@@ -7,10 +7,32 @@ const ASSETS = [
   "./assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
   "./assets/dm-sans-latin-400-normal-CW0RaeGs.woff2",
   "./assets/dm-sans-latin-500-normal-B9HHJjqV.woff2",
-  "./assets/index-BTAx_H4F.js",
+  "./assets/index-db06b418.js",
   "./assets/playfair-display-latin-400-normal-CFtfchNt.woff2",
   "./assets/playfair-display-latin-700-normal-CuDiGg7c.woff2",
-  "./assets/style-D-C-7cFc.css",
+  "./assets/style-0053503a.css",
+  "./assets/easier-march-ebf91e66.svg",
+  "./assets/easier-hipcirc-cefbf4f0.svg",
+  "./assets/easier-cat-76a8327c.svg",
+  "./assets/easier-squat-ecfe5265.svg",
+  "./assets/easier-glute-42532eac.svg",
+  "./assets/easier-sumo-4a1cd173.svg",
+  "./assets/easier-lunge-728a0bf8.svg",
+  "./assets/easier-donkey-513d3c19.svg",
+  "./assets/easier-clamshell-37301413.svg",
+  "./assets/easier-hipthrust-f0cddee9.svg",
+  "./assets/easier-calf-bdb4026a.svg",
+  "./assets/easier-plank-b8aca6a3.svg",
+  "./assets/easier-deadbug-50a23b71.svg",
+  "./assets/easier-bicycle-0f199baa.svg",
+  "./assets/easier-legraise-cb4ef0f4.svg",
+  "./assets/easier-kneepush-1a47accb.svg",
+  "./assets/easier-wallpush-e56becd4.svg",
+  "./assets/easier-tricep-aebea162.svg",
+  "./assets/easier-pidgeon-54d571a4.svg",
+  "./assets/easier-hamstring-a5cc2d4c.svg",
+  "./assets/easier-childpose-5f425213.svg",
+  "./assets/easier-hipflex-8701e3e3.svg",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",
@@ -19,7 +41,7 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
